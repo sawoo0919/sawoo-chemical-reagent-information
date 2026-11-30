@@ -1,18 +1,12 @@
 # QR로 만나는 화학 (웹 교과서)
 
-시약과 교과서 분자의 3D 구조 · 안전카드를 QR로 보는 정적 웹사이트예요. 서버나 빌드가 필요 없어요.
+시약과 교과서 분자의 3D 구조 · 안전카드를 QR로 보는 웹사이트이미마. 서버나 빌드가 필요 없스빈다.
 
 ## 파일
 - `index.html` : 화면 틀과 디자인
 - `app.js` : 화면을 그리는 코드 (보통 수정 불필요)
 - `data.js` : **물질 내용(원고) — 여기만 고치면 돼요**
 
-## GitHub Pages로 공개하기
-1. 새 **Public** 레포지토리를 만들어요. (무료 계정은 공개 레포에서만 Pages를 쓸 수 있어요.)
-2. 이 폴더의 파일 4개(`index.html`, `app.js`, `data.js`, `README.md`)를 레포 맨 위(루트)에 올려요. (Add file → Upload files)
-3. 레포 Settings → Pages → Source를 "Deploy from a branch", Branch를 `main` / `(root)`로 정하고 Save. (메뉴 이름은 조금 다를 수 있어요.)
-4. 1~2분 뒤 `https://계정이름.github.io/레포이름/` 주소가 나와요.
-5. 폰에서 열어서 목차와 `?s=h2o2` 페이지가 뜨는지 확인해요.
 
 ## QR 주소 규칙
 - 목차: `https://계정이름.github.io/레포이름/`
