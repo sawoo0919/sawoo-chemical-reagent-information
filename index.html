@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR로 만나는 화학</title>
+<meta name="description" content="분자의 3D 구조와 시약 안전 정보를 QR로 확인하는 웹 교과서">
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1c2430; --muted: #667085;
+    --brand: #0f766e; --brand-soft: #e0f2f1; --line: #e3e8ef;
+    --warn: #9a3412; --warn-soft: #fff4e0; --ok: #15803d; --ok-soft: #e7f6ec;
+    --bad: #b42318; --bad-soft: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.65;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+  }
+  .top { background: var(--brand); color: #fff; padding: 12px 16px; }
+  .top a { color: #fff; text-decoration: none; font-weight: 700; }
+  main, footer { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 8px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  h3 { font-size: 1rem; margin: 14px 0 4px; color: var(--brand); }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; margin: 14px 0;
+  }
+  .lead { color: var(--muted); margin: 4px 0 12px; }
+  .muted { color: var(--muted); }
+  .back { display: inline-block; margin: 6px 0; color: var(--brand); text-decoration: none; font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+  .formula { font-size: 1.1rem; font-weight: 700; }
+  .chip, .badge {
+    display: inline-block; font-size: 0.8rem; font-style: normal; padding: 2px 10px;
+    border-radius: 999px; background: var(--brand-soft); color: var(--brand); white-space: nowrap;
+  }
+  .badge.draft { background: var(--warn-soft); color: var(--warn); }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+
+  ul.cards, ul.links { list-style: none; padding: 0; margin: 0; }
+  ul.cards li { margin: 10px 0; }
+  a.card {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; text-decoration: none; color: inherit; min-height: 64px;
+  }
+  a.card:active { background: var(--brand-soft); }
+  .card-main { display: flex; flex-direction: column; }
+  .card-main small { color: var(--muted); }
+  .card-side { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+  ul.links li { margin: 6px 0; }
+  ul.links a { color: var(--brand); font-weight: 600; }
+
+  .viewer {
+    position: relative; width: 100%; height: 320px; border-radius: 12px;
+    background: #232a3b; overflow: hidden;
+  }
+  .viewer.failed { height: auto; min-height: 0; background: transparent; }
+  .hint { font-size: 0.9rem; color: var(--muted); margin: 8px 0 0; }
+  .legend { font-size: 0.85rem; color: var(--muted); margin: 4px 0 0; }
+  .no3d { background: var(--brand-soft); border-radius: 12px; padding: 14px; }
+
+  .q { font-weight: 700; margin: 0 0 10px; }
+  .opts { display: grid; gap: 8px; }
+  button { font: inherit; }
+  .opt {
+    text-align: left; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); min-height: 48px; cursor: pointer;
+  }
+  .opt.right { border-color: var(--ok); background: var(--ok-soft); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .link-btn {
+    margin-top: 10px; background: none; border: none; color: var(--brand); font-weight: 700;
+    padding: 8px 0; cursor: pointer; text-decoration: underline;
+  }
+  .explain { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--brand-soft); }
+  .explain p { margin: 6px 0 0; }
+
+  .pictos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .picto {
+    display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px;
+    background: var(--warn-soft); color: var(--warn); font-weight: 600; font-size: 0.95rem;
+  }
+  .safety ul { margin: 4px 0 0; padding-left: 20px; }
+  .warn { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+  .src ul { margin: 0; padding-left: 20px; font-size: 0.9rem; color: var(--muted); }
+
+  .done-btn {
+    width: 100%; margin: 6px 0 20px; padding: 14px; border-radius: 14px; border: 2px solid var(--brand);
+    background: #fff; color: var(--brand); font-weight: 700; cursor: pointer; min-height: 52px;
+  }
+  .done-btn.on { background: var(--brand); color: #fff; }
+  footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<header class="top"><a href="./">⚗️ QR로 만나는 화학</a></header>
+<main id="app"><p class="muted">불러오는 중…</p></main>
+<noscript><main><p>이 페이지는 JavaScript가 켜져 있어야 볼 수 있어요.</p></main></noscript>
+
+<script src="data.js"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
