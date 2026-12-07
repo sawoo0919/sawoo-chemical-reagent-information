@@ -60,6 +60,14 @@
     var done = getDone();
     var h = '<h1>QR로 만나는 화학</h1>' +
       '<p class="lead">물질을 눌러 3D 구조와 안전 정보를 확인해요.</p>';
+    var CH = window.CHAPTERS || [];
+    if (CH.length) {
+      h += '<h2>교과서 단원</h2><ul class="cards">' + CH.map(function (c) {
+        return '<li><a class="card" href="' + encodeURI(c.file) + '">' +
+          '<span class="card-main"><b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small></span>' +
+          '<span class="card-side"><em class="badge">시뮬레이션</em></span></a></li>';
+      }).join('') + '</ul><h2>시약 안전카드</h2>';
+    }
     if (!LIST.length) {
       h += '<p class="muted">아직 등록된 물질이 없어요.</p>';
     } else {
@@ -164,6 +172,13 @@
       '<h3>사고가 났을 때</h3>' + ul(sf.firstAid) +
       '<h3>보관</h3>' + ul(sf.storage);
     h += disclaimer() + '</section>';
+
+    /* 관련 실험 */
+    if (s.experiments && s.experiments.length) {
+      h += '<section><h2>이 시약을 쓰는 실험</h2><ul class="exp">' + s.experiments.map(function (x) {
+        return '<li><b>' + esc(x.title) + '</b>' + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + '</li>';
+      }).join('') + '</ul></section>';
+    }
 
     /* 연결된 물질 */
     var rel = (s.related || []).filter(function (r) { return byId(r.id); });

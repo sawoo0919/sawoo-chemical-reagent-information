@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2022 개정 화학 웹교과서 | 3-1. 가역 반응과 화학 평형</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  input[type="range"] { accent-color: #4f46e5; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+</style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+<!-- 상단 헤더 -->
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 overflow-hidden">
+      <span class="shrink-0 px-2.5 py-1 text-xs font-bold tracking-tight rounded-md bg-indigo-600 text-white">2022 개정 화학</span>
+      <nav class="hidden md:flex items-center text-sm text-slate-500 gap-2 truncate">
+        <span>3단원. 화학 평형</span><span>/</span>
+        <span class="font-bold text-slate-800">3-1. 가역 반응과 화학 평형</span>
+      </nav>
+      <span class="md:hidden font-bold text-slate-800 text-sm truncate">3-1. 가역 반응과 화학 평형</span>
+    </div>
+    <a href="./" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors">
+      <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+      </svg>
+      <span>목차로 돌아가기</span>
+    </a>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+  <!-- 1단계: 탐구 열기 -->
+  <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>탐구 열기 · 동적 평형 상태
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          반응이 멈춘 것처럼 보일 때, 분자들은 정말 움직임을 멈췄을까?
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">
+          밀폐된 유리 용기에 무색의 사산화 이질소(<strong class="text-slate-800">N₂O₄</strong>) 기체를 넣고 일정 온도를 유지하면,
+          적갈색의 이산화 질소(<strong class="text-amber-700">NO₂</strong>)가 생성되면서 기체의 색이 점점 짙어지다가 어느 순간부터
+          <strong>더 이상 색이 변하지 않고 일정하게 유지</strong>됩니다.
+          이때 용기 내부에서 일어나는 정반응과 역반응의 속도를 시뮬레이션으로 직접 확인해 봅시다.
+        </p>
+        <p class="text-sm font-bold text-slate-700">N₂O₄(g) ⇌ 2NO₂(g)</p>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shrink-0 lg:w-80 border border-slate-800 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span class="font-semibold">가역 반응과 동적 평형 조건</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">핵심 원리</span>
+        </div>
+        <div class="text-center py-1.5 text-base sm:text-lg font-extrabold tracking-wide text-indigo-300">
+          정반응 속도(v<sub>정</sub>) = 역반응 속도(v<sub>역</sub>)
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          겉보기에는 반응이 정지한 것 같지만, 실제로는 정반응과 역반응이 <strong>같은 속도</strong>로 끊임없이 일어나는 <strong>동적 평형</strong> 상태입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2단계: 시뮬레이션 -->
+  <section class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-slate-500 mr-1">반응 모델 선택:</span>
+        <button id="mode-ab" type="button">기본 모델: A(파랑) ⇌ B(주황)</button>
+        <button id="mode-no2" type="button">실제 기체: N₂O₄(무색) ⇌ 2NO₂(적갈색)</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-play-pause" type="button">
+          <span id="play-icon">❚❚</span><span id="play-text">일시정지</span>
+        </button>
+        <button id="btn-speed" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all">배속: 1.0x</button>
+        <button id="btn-add-reactant" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 transition-all" title="진행 중인 용기에 반응물을 갑자기 추가하여 Q와 K의 변화 및 새로운 평형 도달 과정을 관찰합니다.">
+          + 반응물 급격 추가 (Q &lt; K 실험)
+        </button>
+        <button id="btn-reset" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 transition-all">초기화</button>
+      </div>
+    </div>
+
+    <!-- 실시간 수치 -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+        <span class="text-[11px] font-medium text-slate-400">현재 상태 (t = <span id="stat-time">0.0</span>s)</span>
+        <div class="mt-1"><span id="stat-status-badge"></span></div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+        <div class="text-[11px] font-bold text-blue-700">정반응 속도 (v<sub>정</sub>)</div>
+        <div id="stat-v-forward" class="text-lg sm:text-xl font-extrabold text-blue-950 mt-0.5">0.000</div>
+        <div id="stat-forward-formula" class="text-[11px] text-blue-600/80 mt-0.5">k<sub>f</sub> · [A]</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-100">
+        <div class="text-[11px] font-bold text-orange-700">역반응 속도 (v<sub>역</sub>)</div>
+        <div id="stat-v-reverse" class="text-lg sm:text-xl font-extrabold text-orange-950 mt-0.5">0.000</div>
+        <div id="stat-reverse-formula" class="text-[11px] text-orange-600/80 mt-0.5">k<sub>r</sub> · [B]</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div id="label-conc-a" class="text-[11px] font-bold text-slate-500">반응물 농도 [A]</div>
+        <div id="stat-conc-a" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">1.00 M</div>
+        <div id="stat-count-a" class="text-[11px] text-slate-500 mt-0.5">입자 모형: 0개</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div id="label-conc-b" class="text-[11px] font-bold text-slate-500">생성물 농도 [B]</div>
+        <div id="stat-conc-b" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">0.00 M</div>
+        <div id="stat-count-b" class="text-[11px] text-slate-500 mt-0.5">입자 모형: 0개</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+        <div class="text-[11px] font-bold text-indigo-700">반응 지수(Q) vs 평형 상수(K)</div>
+        <div class="text-base sm:text-lg font-extrabold text-indigo-950 mt-0.5">
+          <span id="stat-q">0.00</span> <span id="stat-qk-sign" class="text-indigo-600">&lt;</span> <span id="stat-k">2.00</span>
+        </div>
+        <div id="stat-qk-desc" class="text-[11px] font-semibold text-indigo-700 mt-0.5">Q &lt; K : 정반응 우세</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- 좌측: 반응 용기 + 슬라이더 -->
+      <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-2xl p-4 border border-slate-200/90 space-y-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">밀폐 용기 속 분자 충돌 모형</span>
+            <div id="chamber-legend" class="flex items-center gap-3 text-xs font-semibold"></div>
+          </div>
+          <div class="relative w-full h-64 sm:h-72 rounded-xl overflow-hidden border-2 border-slate-300 bg-slate-900 shadow-inner">
+            <canvas id="chamber-canvas" role="img" aria-label="밀폐 용기 속 반응물과 생성물 입자 모형"></canvas>
+            <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/75 backdrop-blur-sm text-[11px] font-medium text-slate-200 border border-slate-700">
+              가역 반응 실시간 충돌 중
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">입자 수는 농도를 보기 쉽게 나타낸 모형이며, 실제 분자 수와는 다릅니다.</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 space-y-3.5">
+          <div class="text-xs font-extrabold text-slate-700 flex items-center justify-between gap-2">
+            <span>실험 조건 설정 (변경 시 자동 재시작)</span>
+            <span class="text-[11px] font-normal text-slate-400">K = k<sub>f</sub> / k<sub>r</sub></span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="slider-init-a" id="slider-init-label" class="font-semibold text-slate-600">초기 반응물 농도 [A]₀</label>
+              <span id="val-init-a" class="font-bold text-indigo-600">1.00 M</span>
+            </div>
+            <input id="slider-init-a" type="range" min="0.4" max="1.6" step="0.1" value="1.0" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="slider-kf" class="font-semibold text-slate-600">정반응 속도 상수 (k<sub>f</sub>)</label>
+              <span id="val-kf" class="font-bold text-blue-600">0.40</span>
+            </div>
+            <input id="slider-kf" type="range" min="0.10" max="0.80" step="0.05" value="0.40" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="slider-kr" class="font-semibold text-slate-600">역반응 속도 상수 (k<sub>r</sub>)</label>
+              <span id="val-kr" class="font-bold text-orange-600">0.20</span>
+            </div>
+            <input id="slider-kr" type="range" min="0.10" max="0.80" step="0.05" value="0.20" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측: 그래프 -->
+      <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/90 flex-1 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">① 시간에 따른 반응 속도 변화 (v - t 그래프)</h3>
+              <p class="text-[11px] text-slate-500">두 곡선이 만나 일치하는 시점(v<sub>정</sub> = v<sub>역</sub>)부터 동적 평형에 도달합니다.</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5 text-blue-600"><span class="w-3 h-1 rounded bg-blue-600"></span>v<sub>정</sub></span>
+              <span class="inline-flex items-center gap-1.5 text-orange-600"><span class="w-3 h-1 rounded bg-orange-500"></span>v<sub>역</sub></span>
+            </div>
+          </div>
+          <div class="relative w-full h-48 sm:h-52 bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <canvas id="rate-graph-canvas" role="img" aria-label="시간에 따른 정반응·역반응 속도 그래프"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/90 flex-1 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">② 시간에 따른 물질의 농도 변화 (농도 - t 그래프)</h3>
+              <p class="text-[11px] text-slate-500">평형에 도달하면 농도가 일정하게 유지됩니다. (주의: 반응물과 생성물의 농도가 같아지는 것은 아닙니다!)</p>
+            </div>
+            <div id="conc-graph-legend" class="flex items-center gap-3 text-xs font-bold"></div>
+          </div>
+          <div class="relative w-full h-48 sm:h-52 bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <canvas id="conc-graph-canvas" role="img" aria-label="시간에 따른 반응물·생성물 농도 그래프"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3단계: 핵심 개념 -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">핵심 개념 01</div>
+      <h3 class="text-lg font-extrabold text-slate-900">가역 반응과 비가역 반응</h3>
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <li>
+          <strong class="text-slate-900">• 가역 반응:</strong> 반응 조건(온도·압력 등)에 따라 정반응과 역반응이 모두 일어날 수 있는 반응입니다.
+          화살표 <code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold text-indigo-700">⇌</code>를 사용해 나타냅니다.<br>
+          <span class="text-xs text-slate-500">(예: 석회 동굴의 생성, N₂O₄ ⇌ 2NO₂, 염화 코발트 종이의 색 변화)</span>
+        </li>
+        <li>
+          <strong class="text-slate-900">• 비가역 반응:</strong> 한쪽 방향으로만 반응이 진행되고 역반응은 거의 일어나지 않는 반응입니다.<br>
+          <span class="text-xs text-slate-500">(예: 연소 반응, 산·염기 중화 반응, 열린 용기에서의 기체 발생 반응)</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">핵심 개념 02</div>
+      <h3 class="text-lg font-extrabold text-slate-900">화학 평형과 동적 평형의 특징</h3>
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <li><strong class="text-slate-900">• 속도 일치:</strong> 가역 반응에서 <strong class="text-blue-600">정반응 속도(v<sub>정</sub>)</strong>와 <strong class="text-orange-600">역반응 속도(v<sub>역</sub>)</strong>가 같아지는 상태를 화학 평형이라고 합니다.</li>
+        <li><strong class="text-slate-900">• 농도 일정:</strong> 단위 시간당 생성되는 양과 소모되는 양이 같으므로 반응물과 생성물의 농도가 <strong>일정하게 유지</strong>됩니다.</li>
+        <li class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-900 font-medium">
+          주의! 평형 상태에서 반응물과 생성물의 농도는 <strong>일정할 뿐, 서로 같아야 하는 것은 아닙니다.</strong>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold">핵심 개념 03 · 22개정 중점</div>
+      <h3 class="text-lg font-extrabold text-slate-900">반응 지수(Q)와 평형 상수(K)</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        가역 반응 aA ⇌ bB에서 임의의 시점의 농도 비인 <strong>반응 지수(Q = [B]<sup>b</sup>/[A]<sup>a</sup>)</strong>를
+        <strong>평형 상수(K)</strong>와 비교하면 반응의 진행 방향을 예측할 수 있습니다.
+      </p>
+      <div class="space-y-1.5 text-xs font-semibold">
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-blue-50 text-blue-900"><span>Q &lt; K</span><span>정반응이 우세하게 진행 (v<sub>정</sub> &gt; v<sub>역</sub>)</span></div>
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-50 text-emerald-900"><span>Q = K</span><span>동적 평형 상태 (v<sub>정</sub> = v<sub>역</sub>)</span></div>
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-orange-50 text-orange-900"><span>Q &gt; K</span><span>역반응이 우세하게 진행 (v<sub>정</sub> &lt; v<sub>역</sub>)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4단계: 형성 평가 -->
+  <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <span class="text-xs font-bold text-indigo-600">스스로 확인하기 · 형성 평가</span>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">그래프 해석 및 화학 평형 개념 점검</h3>
+      </div>
+      <span class="text-xs text-slate-500">보기를 누르면 바로 정답과 해설을 확인할 수 있습니다.</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="quiz-container"></div>
+  </section>
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-400 border-t border-slate-200 mt-8">
+  2022 개정 교육과정 일반선택 「화학」 · 3-1. 가역 반응과 화학 평형 디지털 웹교과서
+</footer>
+
+<script>
+/* 1. 반응 모델 정의
+   - AB : 1차 가역 반응 A ⇌ B          (v정 = kf[A], v역 = kr[B],   Q = [B]/[A])
+   - NO2: N₂O₄ ⇌ 2NO₂                  (v정 = kf[N₂O₄], v역 = kr[NO₂]², Q = [NO₂]²/[N₂O₄])
+   두 경우 모두 평형에서 v정 = v역 이므로 K = kf / kr */
+const MODES = {
+  AB: {
+    reactantColor: '#3b82f6',
+    productColor: '#f97316',
+    graphColorA: '#2563eb',
+    graphColorB: '#f97316',
+    initLabel: '초기 반응물 농도 [A]₀',
+    concALabel: '반응물 농도 [A]',
+    concBLabel: '생성물 농도 [B]',
+    forwardFormula: 'k<sub>f</sub> · [A]',
+    reverseFormula: 'k<sub>r</sub> · [B]',
+    chamberLegendHTML:
+      '<span class="inline-flex items-center gap-1 text-blue-600"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>A 입자</span>' +
+      '<span class="inline-flex items-center gap-1 text-orange-600"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>B 입자</span>',
+    concLegendHTML:
+      '<span class="inline-flex items-center gap-1.5 text-blue-600"><span class="w-3 h-1 rounded bg-blue-600"></span>[A]</span>' +
+      '<span class="inline-flex items-center gap-1.5 text-orange-600"><span class="w-3 h-1 rounded bg-orange-500"></span>[B]</span>'
+  },
+  NO2: {
+    reactantColor: '#cbd5e1',
+    productColor: '#b45309',
+    graphColorA: '#64748b',
+    graphColorB: '#b45309',
+    initLabel: '초기 농도 [N₂O₄]₀',
+    concALabel: '사산화 이질소 [N₂O₄]',
+    concBLabel: '이산화 질소 [NO₂]',
+    forwardFormula: 'k<sub>f</sub> · [N₂O₄]',
+    reverseFormula: 'k<sub>r</sub> · [NO₂]²',
+    chamberLegendHTML:
+      '<span class="inline-flex items-center gap-1 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-400"></span>N₂O₄ (무색)</span>' +
+      '<span class="inline-flex items-center gap-1 text-amber-800"><span class="w-2.5 h-2.5 rounded-full bg-amber-700"></span>NO₂ (적갈색)</span>',
+    concLegendHTML:
+      '<span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-3 h-1 rounded bg-slate-500"></span>[N₂O₄]</span>' +
+      '<span class="inline-flex items-center gap-1.5 text-amber-700"><span class="w-3 h-1 rounded bg-amber-700"></span>[NO₂]</span>'
+  }
+};
+
+const BTN = {
+  modeOn:  'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-900 transition-all',
+  modeOnNO2: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-amber-700 bg-amber-50 text-amber-950 transition-all',
+  modeOff: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all',
+  play:    'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-all',
+  paused:  'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all'
+};
+
+const BADGE = {
+  eq:  ['bg-emerald-500/20 text-emerald-300 border-emerald-500/40', 'bg-emerald-400', '', '동적 평형 도달! (v정 = v역)'],
+  fwd: ['bg-blue-500/20 text-blue-300 border-blue-500/40', 'bg-blue-400', ' animate-pulse', '정반응 우세 진행 중'],
+  rev: ['bg-orange-500/20 text-orange-300 border-orange-500/40', 'bg-orange-400', ' animate-pulse', '역반응 우세 진행 중']
+};
+
+/* 2. 상태 변수 */
+let currentMode = 'AB';
+let isRunning = true;
+let speedMultiplier = 1.0;
+let initConcA = 1.0, concA = 1.0, concB = 0.0;
+let kf = 0.40, kr = 0.20;
+let simTime = 0.0;
+let equilibriumTime = null;
+const maxHistoryPoints = 260;
+let history = [];
+let particles = [];
+const PARTICLE_SCALE = 80;  // 1.0 M 당 그릴 입자 수
+const EQ_TOLERANCE = 0.015; // 두 속도 차이가 1.5% 이내면 평형으로 판정
+
+let chamberCanvas, chamberCtx, rateCanvas, rateCtx, concCanvas, concCtx;
+
+/* 3. 입자 */
+function createParticle(type) {
+  const w = chamberCanvas ? chamberCanvas.clientWidth : 400;
+  const h = chamberCanvas ? chamberCanvas.clientHeight : 280;
+  const angle = Math.random() * Math.PI * 2;
+  const speed = 1.1 + Math.random() * 1.4;
+  return {
+    type,
+    x: 20 + Math.random() * Math.max(40, w - 40),
+    y: 20 + Math.random() * Math.max(40, h - 40),
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed
+  };
+}
+
+/* 농도에 맞춰 입자 수를 맞춤. 줄어드는 쪽 입자를 늘어나는 쪽으로 바꿔 위치가 자연스럽게 이어지게 함 */
+function syncParticlesWithConcentration() {
+  const targetA = Math.max(0, Math.round(concA * PARTICLE_SCALE));
+  const targetB = Math.max(0, Math.round(concB * PARTICLE_SCALE));
+  const listA = particles.filter(p => p.type === 'A');
+  const listB = particles.filter(p => p.type === 'B');
+
+  while (listA.length > targetA && listB.length < targetB) {
+    const p = listA.pop(); p.type = 'B'; listB.push(p);
+  }
+  while (listB.length > targetB && listA.length < targetA) {
+    const p = listB.pop(); p.type = 'A'; listA.push(p);
+  }
+  const remove = new Set();
+  while (listA.length > targetA) remove.add(listA.pop());
+  while (listB.length > targetB) remove.add(listB.pop());
+  if (remove.size) particles = particles.filter(p => !remove.has(p));
+  while (listA.length < targetA) { const p = createParticle('A'); listA.push(p); particles.push(p); }
+  while (listB.length < targetB) { const p = createParticle('B'); listB.push(p); particles.push(p); }
+}
+
+/* 4. 초기화와 반응물 추가 */
+function resetSimulation() {
+  simTime = 0.0;
+  equilibriumTime = null;
+  concA = initConcA;
+  concB = 0.0;
+  history = [];
+  particles = [];
+  syncParticlesWithConcentration();
+  recordHistoryPoint();
+  updateDashboardUI();
+}
+
+function addReactantPulse() {
+  concA = Math.min(2.2, concA + 0.50);
+  equilibriumTime = null;
+  syncParticlesWithConcentration();
+  recordHistoryPoint();
+  updateDashboardUI();
+  if (!isRunning) { isRunning = true; updatePlayButtonUI(); }
+}
+
+function recordHistoryPoint() {
+  const { vf, vr } = calculateRates();
+  history.push({ t: simTime, vf, vr, a: concA, b: concB });
+  if (history.length > maxHistoryPoints) history.shift();
+}
+
+/* 5. 반응 속도 계산 */
+function calculateRates() {
+  const k = kf / kr;
+  if (currentMode === 'AB') {
+    return { vf: kf * concA, vr: kr * concB, q: concA > 1e-4 ? concB / concA : Infinity, k };
+  }
+  return { vf: kf * concA, vr: kr * concB * concB, q: concA > 1e-4 ? (concB * concB) / concA : Infinity, k };
+}
+
+function isAtEquilibrium(vf, vr) {
+  return Math.abs(vf - vr) / Math.max(vf, vr, 0.01) < EQ_TOLERANCE;
+}
+
+function stepChemistry(dt) {
+  const subSteps = 5;
+  const subDt = dt / subSteps;
+  const nu = currentMode === 'AB' ? 1 : 2; // N₂O₄ 1몰 감소 → NO₂ 2몰 생성
+  for (let i = 0; i < subSteps; i++) {
+    const { vf, vr } = calculateRates();
+    const net = vf - vr;
+    concA = Math.max(0, concA - net * subDt);
+    concB = Math.max(0, concB + nu * net * subDt);
+  }
+  simTime += dt;
+  syncParticlesWithConcentration();
+  const { vf, vr } = calculateRates();
+  if (isAtEquilibrium(vf, vr) && equilibriumTime === null && simTime > 0.4) equilibriumTime = simTime;
+}
+
+/* 6. 반응 용기 그리기 */
+function updateAndDrawChamber() {
+  if (!chamberCtx) return;
+  const w = chamberCanvas.clientWidth, h = chamberCanvas.clientHeight;
+  const mode = MODES[currentMode];
+  const ctx = chamberCtx;
+  ctx.clearRect(0, 0, w, h);
+
+  if (currentMode === 'NO2') {
+    // [NO₂]가 클수록 용기 색이 적갈색으로 짙어짐
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(180, 83, 9, ${Math.min(0.65, concB * 0.38)})`;
+    ctx.fillRect(0, 0, w, h);
+  } else {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+  ctx.lineWidth = 1;
+  for (let gx = 32; gx < w; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+  for (let gy = 32; gy < h; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+  const move = isRunning ? speedMultiplier : 0;
+  particles.forEach(p => {
+    const dimer = currentMode === 'NO2' && p.type === 'A';
+    const r = dimer ? 7.5 : 5.5;
+    if (move > 0) {
+      p.x += p.vx * move;
+      p.y += p.vy * move;
+      if (p.x < r + 4) { p.x = r + 4; p.vx *= -1; } else if (p.x > w - r - 4) { p.x = w - r - 4; p.vx *= -1; }
+      if (p.y < r + 4) { p.y = r + 4; p.vy *= -1; } else if (p.y > h - r - 4) { p.y = h - r - 4; p.vy *= -1; }
+    }
+    if (dimer) {
+      // N₂O₄는 NO₂ 두 개가 붙은 이합체 모양으로 표현
+      ctx.fillStyle = mode.reactantColor;
+      ctx.beginPath();
+      ctx.arc(p.x - 3, p.y, 4.8, 0, Math.PI * 2);
+      ctx.arc(p.x + 3, p.y, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = p.type === 'A' ? mode.reactantColor : mode.productColor;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.beginPath(); ctx.arc(p.x - r * 0.3, p.y - r * 0.3, r * 0.32, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+}
+
+/* 7. 그래프 */
+function drawGraphs() {
+  const mode = MODES[currentMode];
+  const maxRate = history.reduce((m, pt) => Math.max(m, pt.vf, pt.vr), 0);
+  drawSingleChart(rateCanvas, rateCtx, 'vf', 'vr', '#2563eb', '#f97316', Math.max(0.4, maxRate * 1.15));
+  const maxConc = history.reduce((m, pt) => Math.max(m, pt.a, pt.b), 0);
+  drawSingleChart(concCanvas, concCtx, 'a', 'b', mode.graphColorA, mode.graphColorB, Math.max(1.0, maxConc * 1.15));
+}
+
+function drawSingleChart(canvas, ctx, key1, key2, color1, color2, maxY) {
+  if (!ctx) return;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  const padL = 48, padR = 18, padT = 18, padB = 28;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  if (plotW <= 10 || plotH <= 10) return;
+
+  ctx.strokeStyle = '#f1f5f9';
+  ctx.lineWidth = 1;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px Pretendard, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i <= 4; i++) {
+    const ratio = i / 4;
+    const y = padT + plotH - ratio * plotH;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+    ctx.fillText((ratio * maxY).toFixed(2), padL - 6, y);
+  }
+
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH); ctx.stroke();
+  ctx.fillStyle = '#64748b';
+  ctx.textBaseline = 'top';
+  ctx.fillText('시간 (t)', padL + plotW, padT + plotH + 8);
+
+  if (history.length < 2) return;
+  const minT = history[0].t;
+  const maxT = Math.max(minT + 5, history[history.length - 1].t);
+  const getX = t => padL + ((t - minT) / (maxT - minT)) * plotW;
+  const getY = v => padT + plotH - Math.min(1, Math.max(0, v / maxY)) * plotH;
+
+  if (equilibriumTime !== null && equilibriumTime >= minT && equilibriumTime <= maxT) {
+    const eqX = getX(equilibriumTime);
+    ctx.save();
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(eqX, padT); ctx.lineTo(eqX, padT + plotH); ctx.stroke();
+    ctx.restore();
+    const nearRight = eqX > padL + plotW - 90;
+    ctx.fillStyle = '#059669';
+    ctx.font = 'bold 11px Pretendard, sans-serif';
+    ctx.textAlign = nearRight ? 'right' : 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`평형 도달 (${equilibriumTime.toFixed(1)}s)`, eqX + (nearRight ? -4 : 4), padT + 10);
+  }
+
+  [[key1, color1], [key2, color2]].forEach(([key, color]) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    history.forEach((pt, i) => {
+      const x = getX(pt.t), y = getY(pt[key]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    const last = history[history.length - 1];
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(getX(last.t), getY(last[key]), 4, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+/* 8. 수치 표시 */
+function setText(id, text) { document.getElementById(id).textContent = text; }
+
+function updateDashboardUI() {
+  const { vf, vr, q, k } = calculateRates();
+  setText('stat-time', simTime.toFixed(1));
+  setText('stat-v-forward', vf.toFixed(3));
+  setText('stat-v-reverse', vr.toFixed(3));
+  setText('stat-conc-a', `${concA.toFixed(2)} M`);
+  setText('stat-conc-b', `${concB.toFixed(2)} M`);
+  setText('stat-count-a', `입자 모형: ${particles.filter(p => p.type === 'A').length}개`);
+  setText('stat-count-b', `입자 모형: ${particles.filter(p => p.type === 'B').length}개`);
+  setText('stat-q', q > 99 ? '∞' : q.toFixed(2));
+  setText('stat-k', k.toFixed(2));
+
+  let state, sign, desc;
+  if (isAtEquilibrium(vf, vr)) { state = 'eq';  sign = '≈'; desc = 'Q = K : 동적 평형 상태'; }
+  else if (vf > vr)            { state = 'fwd'; sign = '<'; desc = 'Q < K : 정반응 우세'; }
+  else                         { state = 'rev'; sign = '>'; desc = 'Q > K : 역반응 우세'; }
+  const [cls, dot, pulse, label] = BADGE[state];
+  const badge = document.getElementById('stat-status-badge');
+  badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold border ${cls}`;
+  badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}${pulse}"></span>${label}`;
+  setText('stat-qk-sign', sign);
+  setText('stat-qk-desc', desc);
+}
+
+function switchMode(newMode) {
+  currentMode = newMode;
+  const mode = MODES[newMode];
+  document.getElementById('mode-ab').className = newMode === 'AB' ? BTN.modeOn : BTN.modeOff;
+  document.getElementById('mode-no2').className = newMode === 'NO2' ? BTN.modeOnNO2 : BTN.modeOff;
+  document.getElementById('chamber-legend').innerHTML = mode.chamberLegendHTML;
+  document.getElementById('conc-graph-legend').innerHTML = mode.concLegendHTML;
+  document.getElementById('stat-forward-formula').innerHTML = mode.forwardFormula;
+  document.getElementById('stat-reverse-formula').innerHTML = mode.reverseFormula;
+  setText('slider-init-label', mode.initLabel);
+  setText('label-conc-a', mode.concALabel);
+  setText('label-conc-b', mode.concBLabel);
+  resetSimulation();
+}
+
+function updatePlayButtonUI() {
+  document.getElementById('btn-play-pause').className = isRunning ? BTN.play : BTN.paused;
+  setText('play-icon', isRunning ? '❚❚' : '▶');
+  setText('play-text', isRunning ? '일시정지' : '재생하기');
+}
+
+/* 9. 형성 평가 */
+const QUIZZES = [
+  {
+    question: 'Q1. 가역 반응 A ⇌ B가 동적 평형에 도달했을 때의 설명으로 옳은 것은?',
+    options: ['정반응과 역반응이 모두 완전히 멈춘다.', '정반응 속도와 역반응 속도가 같아진다.', '항상 [A]와 [B]의 농도가 서로 같아진다.'],
+    answer: 1,
+    explanation: '동적 평형 상태에서는 정반응 속도와 역반응 속도가 같아 겉보기에 반응이 멈춘 것처럼 보이지만, 실제로는 두 반응이 계속 일어나며 각 물질의 농도가 일정하게 유지됩니다.'
+  },
+  {
+    question: 'Q2. 밀폐 용기 속에 무색의 N₂O₄ 기체만 넣고 일정 온도를 유지할 때, 평형에 도달할 때까지 일어나는 변화로 옳은 것은?',
+    options: ['정반응 속도는 점점 감소하고 역반응 속도는 점점 증가한다.', '정반응 속도와 역반응 속도가 모두 점점 증가한다.', '용기 속 기체의 적갈색이 점점 옅어지다가 무색이 된다.'],
+    answer: 0,
+    explanation: '처음에는 반응물(N₂O₄)만 있으므로 정반응 속도가 가장 크고 역반응 속도는 0입니다. 반응이 진행되면서 N₂O₄가 줄어 정반응 속도는 감소하고, 생성된 NO₂가 늘어 역반응 속도는 증가하다가 두 속도가 같아집니다.'
+  },
+  {
+    question: 'Q3. 어떤 가역 반응에서 현재 시점의 반응 지수(Q)가 평형 상수(K)보다 작을 때(Q < K), 앞으로 일어날 변화는?',
+    options: ['이미 동적 평형 상태이므로 농도 변화가 없다.', '역반응이 우세하게 진행되어 반응물이 증가한다.', '정반응이 우세하게 진행되어 생성물이 증가한다.'],
+    answer: 2,
+    explanation: 'Q < K이면 평형 상태보다 생성물의 비율이 적은 상태이므로, Q가 K와 같아질 때까지 정반응이 역반응보다 빠르게(v정 > v역) 진행됩니다.'
+  }
+];
+
+const OPT_BASE = 'quiz-btn w-full text-left px-3 py-2.5 rounded-lg border-2 border-slate-200 bg-white text-xs sm:text-sm text-slate-700 hover:bg-slate-100 transition-colors';
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function initQuizzes() {
+  const container = document.getElementById('quiz-container');
+  QUIZZES.forEach((quiz, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-3';
+    card.innerHTML =
+      `<div class="space-y-3">
+         <p class="text-sm font-bold text-slate-800 leading-snug">${escapeHTML(quiz.question)}</p>
+         <div class="space-y-2" id="quiz-opts-${qIdx}">
+           ${quiz.options.map((opt, oIdx) =>
+             `<button type="button" class="${OPT_BASE}" data-q="${qIdx}" data-opt="${oIdx}">${oIdx + 1}. ${escapeHTML(opt)}</button>`
+           ).join('')}
+         </div>
+       </div>
+       <div id="quiz-fb-${qIdx}" class="hidden p-3 rounded-lg text-xs leading-relaxed" aria-live="polite"></div>`;
+    container.appendChild(card);
+  });
+
+  container.addEventListener('click', e => {
+    const btn = e.target.closest('.quiz-btn');
+    if (!btn) return;
+    const qIdx = Number(btn.dataset.q);
+    const optIdx = Number(btn.dataset.opt);
+    const quiz = QUIZZES[qIdx];
+    const right = optIdx === quiz.answer;
+
+    document.querySelectorAll(`#quiz-opts-${qIdx} .quiz-btn`).forEach((b, idx) => {
+      b.className = OPT_BASE;
+      if (idx === quiz.answer) b.classList.add('!border-emerald-500', '!bg-emerald-50', 'text-emerald-900', 'font-bold');
+      else if (idx === optIdx) b.classList.add('!border-rose-500', '!bg-rose-50', 'text-rose-900');
+    });
+
+    const fb = document.getElementById(`quiz-fb-${qIdx}`);
+    fb.className = 'p-3 rounded-lg text-xs leading-relaxed ' + (right ? 'bg-emerald-100/70 text-emerald-900' : 'bg-rose-100/70 text-rose-900');
+    fb.innerHTML = `<strong>${right ? '정답입니다!' : '다시 확인해 보세요.'}</strong> ${escapeHTML(quiz.explanation)}`;
+  });
+}
+
+/* 10. 캔버스 해상도와 이벤트 */
+function resizeCanvases() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  [[chamberCanvas, chamberCtx], [rateCanvas, rateCtx], [concCanvas, concCtx]].forEach(([c, ctx]) => {
+    const rect = c.parentElement.getBoundingClientRect();
+    c.width = rect.width * dpr;
+    c.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  });
+}
+
+function bindSlider(id, valueId, apply, format) {
+  document.getElementById(id).addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    apply(v);
+    setText(valueId, format(v));
+    resetSimulation();
+  });
+}
+
+function bindEvents() {
+  document.getElementById('mode-ab').addEventListener('click', () => switchMode('AB'));
+  document.getElementById('mode-no2').addEventListener('click', () => switchMode('NO2'));
+  document.getElementById('btn-play-pause').addEventListener('click', () => { isRunning = !isRunning; updatePlayButtonUI(); });
+  document.getElementById('btn-speed').addEventListener('click', e => {
+    speedMultiplier = speedMultiplier === 1.0 ? 2.0 : 1.0;
+    e.currentTarget.textContent = `배속: ${speedMultiplier.toFixed(1)}x`;
+  });
+  document.getElementById('btn-add-reactant').addEventListener('click', addReactantPulse);
+  document.getElementById('btn-reset').addEventListener('click', resetSimulation);
+
+  bindSlider('slider-init-a', 'val-init-a', v => { initConcA = v; }, v => `${v.toFixed(2)} M`);
+  bindSlider('slider-kf', 'val-kf', v => { kf = v; }, v => v.toFixed(2));
+  bindSlider('slider-kr', 'val-kr', v => { kr = v; }, v => v.toFixed(2));
+
+  window.addEventListener('resize', () => { resizeCanvases(); updateAndDrawChamber(); drawGraphs(); });
+}
+
+/* 11. 메인 루프 */
+let lastTimestamp = null;
+let sampleAccumulator = 0;
+
+function mainLoop(timestamp) {
+  if (lastTimestamp === null) lastTimestamp = timestamp;
+  const rawDt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+  lastTimestamp = timestamp;
+
+  if (isRunning) {
+    const simDt = rawDt * speedMultiplier;
+    stepChemistry(simDt);
+    sampleAccumulator += simDt;
+    if (sampleAccumulator >= 0.08) { recordHistoryPoint(); sampleAccumulator = 0; }
+    updateDashboardUI();
+  }
+  updateAndDrawChamber();
+  drawGraphs();
+  requestAnimationFrame(mainLoop);
+}
+
+window.addEventListener('load', () => {
+  chamberCanvas = document.getElementById('chamber-canvas');
+  chamberCtx = chamberCanvas.getContext('2d');
+  rateCanvas = document.getElementById('rate-graph-canvas');
+  rateCtx = rateCanvas.getContext('2d');
+  concCanvas = document.getElementById('conc-graph-canvas');
+  concCtx = concCanvas.getContext('2d');
+
+  resizeCanvases();
+  bindEvents();
+  initQuizzes();
+  updatePlayButtonUI();
+  switchMode('AB');
+  requestAnimationFrame(mainLoop);
+});
+</script>
+</body>
+</html>
