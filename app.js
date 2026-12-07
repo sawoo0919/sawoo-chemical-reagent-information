@@ -31,8 +31,6 @@
     return null;
   }
 
-  function isChecked(s) { return s.status === 'checked'; }
-
   function ul(arr) {
     if (!arr || !arr.length) return '<p class="muted">내용 준비 중이에요.</p>';
     return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
@@ -75,7 +73,6 @@
         return '<li><a class="card" href="?s=' + encodeURIComponent(s.id) + '">' +
           '<span class="card-main"><b>' + esc(s.name) + '</b><small>' + esc(s.formula || '') + '</small></span>' +
           '<span class="card-side">' +
-          (isChecked(s) ? '' : '<em class="badge draft">검수 전</em>') +
           (done[s.id] ? '<em class="badge ok">✓ 읽음</em>' : '') +
           '</span></a></li>';
       }).join('') + '</ul>';
@@ -130,9 +127,6 @@
     h += '<h1>' + esc(s.name) + '</h1>';
     h += '<p class="meta"><span class="formula">' + esc(s.formula || '') + '</span>' +
       (s.type ? '<span class="chip">' + esc(s.type) + '</span>' : '') +
-      (isChecked(s)
-        ? '<span class="badge ok">선생님 검수 완료' + (s.reviewed ? ' · ' + esc(s.reviewed) : '') + '</span>'
-        : '<span class="badge draft">검수 전 초안</span>') +
       '</p>';
     h += '<p class="lead">' + esc(s.summary || '') + '</p>';
 

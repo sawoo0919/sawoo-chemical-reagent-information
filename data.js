@@ -10,7 +10,6 @@
    [항목 설명]
    - cid: PubChem 화합물 번호(3D용). 분자가 아니면(이온 결합 물질 등) 빼고 no3dNote를 쓰기
    - experiments: 이 시약을 쓰는 실험 (없으면 빼도 돼요)
-   - status: "draft"(검수 전) → 선생님 검수 후 "checked"로 바꾸고 reviewed에 날짜 적기
    - safety: 반드시 '구입한 제품의 제조사 MSDS'를 보고 채우기
    - pictograms 값: exclamation(느낌표) corrosive(부식성) flame(인화성)
                     oxidizer(산화성) health(건강 유해) environment(환경 유해) none(없음)
@@ -56,11 +55,8 @@ window.SUBSTANCES = [
     ],
     related: [],
     sources: [
-      "팀 조사 메모 (2026.11.16)",
       "PubChem 화합물 번호 753 (glycerol)"
     ],
-    status: "draft",
-    reviewed: ""
   },
 
   {
@@ -79,7 +75,7 @@ window.SUBSTANCES = [
     safety: {
       pictograms: ["health"],
       careful: [
-        "삼키거나 오랫동안 반복해서 노출되면 갑상선에 영향을 줄 수 있어요. (제품마다 분류가 달라요 — 병 라벨 확인)",
+        "삼키거나 오랫동안 반복해서 노출되면 갑상선에 영향을 줄 수 있어요.",
         "가루가 날리지 않게 조심하고 보안경과 장갑을 써요.",
         "아이오딘산칼륨(KIO₃)과 이름이 비슷하니 라벨을 두 번 확인해요."
       ],
@@ -97,11 +93,8 @@ window.SUBSTANCES = [
     ],
     related: [],
     sources: [
-      "팀 조사 메모 (2026.11.16)",
-      "과학실 시약장 라벨 조사 (2026.11.16)"
+      "시약병 라벨"
     ],
-    status: "draft",
-    reviewed: ""
   },
 
   {
@@ -136,11 +129,8 @@ window.SUBSTANCES = [
     ],
     related: [],
     sources: [
-      "팀 조사 메모 (2026.11.16)",
       "PubChem 화합물 번호 493570 (riboflavin)"
     ],
-    status: "draft",
-    reviewed: ""
   },
 
   {
@@ -179,11 +169,8 @@ window.SUBSTANCES = [
       { id: "cuso4", note: "다니엘 전지에서 짝을 이루는 시약이에요." }
     ],
     sources: [
-      "팀 조사 메모 (2026.11.16)",
       "시약병 라벨 (부식성·느낌표·환경 그림문자)"
     ],
-    status: "draft",
-    reviewed: ""
   },
 
   {
@@ -224,10 +211,7 @@ window.SUBSTANCES = [
       { id: "znso4", note: "다니엘 전지에서 짝을 이루는 시약이에요." }
     ],
     sources: [
-      "팀 조사 메모 (2026.11.16)",
-      "과학실 시약장 라벨 조사 (2026.11.16)"
+      "시약병 라벨"
     ],
-    status: "draft",
-    reviewed: ""
   }
 ];
