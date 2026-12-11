@@ -1,7 +1,7 @@
-/* QR로 만나는 화학 — 화면 그리기 (보통은 수정할 필요 없어요)
+/* QR로 만나는 화학 — 화면 그리기 (보통은 수정할 필요 없으)
    - 목차: 주소 끝에 아무것도 없을 때 (예: .../chem-qr/)
    - 물질 페이지: 주소 끝에 ?s=물질id (예: .../chem-qr/?s=h2o2)
-   내용은 모두 data.js에서 가져와요. */
+   내용은 모두 data.js에서 가져옵니다. */
 (function () {
   'use strict';
 
@@ -49,7 +49,7 @@
   }
 
   function disclaimer() {
-    return '<p class="warn">이 페이지는 학습용 안내예요. 실험 전에는 꼭 병 라벨과 제조사 MSDS를 확인하고, 선생님 안내를 따르세요.</p>';
+    return '<p class="warn">이 페이지는 학습용 안내입니다. 실험 전에는 꼭 병 라벨과 제조사 MSDS를 확인하고, 선생님 안내를 따르십시오.</p>';
   }
 
   /* ---------- 목차 ---------- */
@@ -57,7 +57,7 @@
     document.title = 'QR로 만나는 화학';
     var done = getDone();
     var h = '<h1>QR로 만나는 화학</h1>' +
-      '<p class="lead">물질을 눌러 3D 구조와 안전 정보를 확인해요.</p>';
+      '<p class="lead">물질을 눌러 3D 구조와 안전 정보를 확인해봅시다.</p>';
     var CH = window.CHAPTERS || [];
     if (CH.length) {
       h += '<h2>교과서 단원</h2><ul class="cards">' + CH.map(function (c) {
@@ -112,7 +112,7 @@
         viewer.setStyle({}, { stick: { radius: 0.15 }, sphere: { scale: 0.3 } });
         viewer.zoomTo();
         viewer.render();
-        hint.textContent = '손가락으로 돌려 보고, 두 손가락으로 확대해요.';
+        hint.textContent = '손가락으로 돌려 보고, 두 손가락으로 확대해봅시댜.';
       });
       setTimeout(fail, 12000);
     } catch (e) {
@@ -137,13 +137,13 @@
         '<p class="hint" id="viewer-hint">불러오는 중이에요…</p>' +
         '<p class="legend">색: 빨강 = 산소(O) · 흰색 = 수소(H) · 회색 = 탄소(C) · 파랑 = 질소(N)</p>';
     } else {
-      h += '<div class="no3d">' + esc(s.no3dNote || '이 물질의 3D 구조는 준비 중이에요.') + '</div>';
+      h += '<div class="no3d">' + esc(s.no3dNote || '이 물질의 3D 구조는 준비 중입니다..') + '</div>';
     }
     h += '</section>';
 
     /* 예측 질문 */
     if (s.quiz && s.quiz.options && s.quiz.options.length) {
-      h += '<section><h2>먼저 예측해 봐요</h2><p class="q">' + esc(s.quiz.q) + '</p>' +
+      h += '<section><h2>먼저 예측해 보세요</h2><p class="q">' + esc(s.quiz.q) + '</p>' +
         '<div class="opts" id="opts">' +
         s.quiz.options.map(function (o, i) {
           return '<button type="button" class="opt" data-i="' + i + '">' + esc(o) + '</button>';
